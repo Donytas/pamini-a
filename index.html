@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>pa mi niña hermosa ❤️</title>
+    <style>
+        /* --- ESTILOS GENERALES Y FONDO --- */
+        body {
+            background-color: #ffffff;
+            background-image:  radial-gradient(#ffb6c1 1.5px, transparent 1.5px), radial-gradient(#ffb6c1 1.5px, #ffffff 1.5px);
+            background-size: 50px 50px;
+            background-position: 0 0, 25px 25px;
+            color: #333;
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* --- CORAZONES FLOTANTES --- */
+        .hearts-container {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .heart-particle {
+            position: absolute;
+            display: block;
+            width: 20px; height: 20px;
+            background-color: #ffb6c1;
+            opacity: 0.5;
+            clip-path: path('M12 4.419c-2.826-2.795-7.192-2.112-9.402.812-2.291 3.028-.137 7.023 2.761 9.313 2.722 2.16 6.075 4.33 6.641 4.456.566-.126 3.919-2.296 6.641-4.456 2.898-2.29 5.052-6.285 2.761-9.313-2.21-2.924-6.576-3.607-9.402-.812z');
+            animation: fall-rotate 10s linear infinite;
+        }
+
+        @keyframes fall-rotate {
+            0% { transform: translateY(-10vh) rotate(0deg); opacity: 0; }
+            10% { opacity: 0.5; }
+            100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+        }
+
+        .heart-particle:nth-child(1) { left: 10%; animation-delay: 0s; }
+        .heart-particle:nth-child(2) { left: 30%; animation-delay: 3s; }
+        .heart-particle:nth-child(3) { left: 50%; animation-delay: 6s; }
+        .heart-particle:nth-child(4) { left: 70%; animation-delay: 1s; }
+        .heart-particle:nth-child(5) { left: 90%; animation-delay: 4s; }
+
+        h1.main-title {
+            position: absolute; top: 15px; font-size: 1.8rem;
+            text-transform: uppercase; letter-spacing: 2px;
+            color: #d14d64; text-shadow: 2px 2px 0px rgba(255,255,255,0.9);
+            z-index: 10;
+        }
+
+        /* --- IMÁGENES LATERALES --- */
+        .side-image {
+            position: absolute; bottom: 40px; width: 140px; height: auto;
+            z-index: 1; opacity: 0.9; filter: drop-shadow(0 8px 15px rgba(255,105,180,0.3));
+            animation: side-float 4s ease-in-out infinite;
+        }
+
+        @keyframes side-float {
+            0%, 100% { transform: translateY(0) rotate(-3deg); }
+            50% { transform: translateY(-25px) rotate(3deg); }
+        }
+
+        .side-image--left { left: 50px; }
+        .side-image--right { right: 50px; }
+
+        /* --- CUBO 3D AJUSTADO --- */
+        .scene {
+            width: 250px; height: 250px; perspective: 1500px;
+            z-index: 5; margin-top: 40px; cursor: pointer;
+            transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .cube {
+            width: 100%; height: 100%; position: relative;
+            transform-style: preserve-3d; transform: translateZ(-125px);
+            transition: transform 0.9s cubic-bezier(0.15, 0.9, 0.3, 1);
+        }
+
+        .cube__face {
+            position: absolute; width: 250px; height: 250px;
+            border: 5px solid #ff758c; overflow: hidden;
+            display: flex; justify-content: center; align-items: flex-end;
+            border-radius: 15px; box-sizing: border-box;
+            background-size: contain; /* AJUSTE VERTICAL */
+            background-position: center;
+            background-repeat: no-repeat;
+            background-color: #ffeef2;
+        }
+
+        /* VOLVEMOS AL NOMBRE 1, 2, 3, 4 */
+        .cube__face--front  { background-image: url('1.jpg'); transform: rotateY(0deg) translateZ(125px); }
+        .cube__face--right  { background-image: url('2.jpg'); transform: rotateY(90deg) translateZ(125px); }
+        .cube__face--back   { background-image: url('3.jpg'); transform: rotateY(180deg) translateZ(125px); }
+        .cube__face--left   { background-image: url('4.jpg'); transform: rotateY(-90deg) translateZ(125px); }
+        
+        .cube__face--top    { background: #ffeef2; transform: rotateX(90deg) translateZ(125px); align-items: center; font-size: 50px; }
+        .cube__face--bottom { background: #ffeef2; transform: rotateX(-90deg) translateZ(125px); align-items: center; font-size: 50px; }
+
+        .face-overlay {
+            position: absolute; bottom: 0; width: 100%; height: 60%;
+            background: linear-gradient(to top, rgba(0,0,0,0.85) 20%, transparent);
+            display: flex; flex-direction: column; justify-content: center;
+            align-items: center; padding: 15px; color: white; text-align: center;
+        }
+
+        /* --- CONTROLES --- */
+        .controls { position: absolute; bottom: 30px; display: flex; gap: 15px; z-index: 10; }
+        .radio-btn { display: none; }
+        .label-btn {
+            width: 50px; height: 50px; border-radius: 50%; background: white;
+            border: 2px solid #ffb6c1; cursor: pointer; display: flex;
+            justify-content: center; align-items: center; color: #d14d64;
+            font-weight: bold; transition: 0.3s;
+        }
+
+        #radio-front:checked ~ .scene .cube { transform: translateZ(-125px) rotateY(0deg); }
+        #radio-right:checked ~ .scene .cube { transform: translateZ(-125px) rotateY(-90deg); }
+        #radio-back:checked ~ .scene .cube  { transform: translateZ(-125px) rotateY(-180deg); }
+        #radio-left:checked ~ .scene .cube  { transform: translateZ(-125px) rotateY(90deg); }
+
+        #radio-front:checked ~ .controls label[for="radio-front"],
+        #radio-right:checked ~ .controls label[for="radio-right"],
+        #radio-back:checked ~ .controls label[for="radio-back"],
+        #radio-left:checked ~ .controls label[for="radio-left"] {
+            background: #ff758c; color: white;
+        }
+
+        /* --- REPRODUCTOR --- */
+        .music-player {
+            position: absolute; top: 20px; right: 20px; z-index: 100;
+            background: rgba(255, 255, 255, 0.95); padding: 10px 20px;
+            border-radius: 50px; border: 2px solid #ff758c;
+            display: flex; align-items: center; gap: 10px;
+        }
+
+        #playBtn {
+            background: #ff758c; border: none; color: white;
+            padding: 5px 15px; border-radius: 20px; cursor: pointer;
+        }
+
+        /* ZOOM ELEGANTE */
+        .scene.zoomed { transform: scale(2) translateY(-10%); }
+    </style>
+</head>
+<body>
+
+    <h1 class="main-title">Para mi niña linda♥</h1>
+
+    <div class="hearts-container">
+        <div class="heart-particle"></div><div class="heart-particle"></div>
+        <div class="heart-particle"></div><div class="heart-particle"></div>
+        <div class="heart-particle"></div>
+    </div>
+
+    <div class="music-player">
+        <span>🎵 Música</span>
+        <audio id="bgMusic" loop>
+            <source src="Sebastian Yatra - Cristina (Letra).mp3" type="audio/mpeg">
+        </audio>
+        <button id="playBtn" onclick="togglePlay()">PLAY</button>
+    </div>
+
+    <img src="Hello_Kitty.webp" class="side-image side-image--left">
+    <img src="cute-hello-kitty-cat-free-vector.jpg" class="side-image side-image--right">
+
+    <input type="radio" name="cube-ctrl" id="radio-front" class="radio-btn" checked>
+    <input type="radio" name="cube-ctrl" id="radio-right" class="radio-btn">
+    <input type="radio" name="cube-ctrl" id="radio-back" class="radio-btn">
+    <input type="radio" name="cube-ctrl" id="radio-left" class="radio-btn">
+
+    <div class="scene" id="scene" onclick="toggleZoom()">
+        <div class="cube">
+            <div class="cube__face cube__face--front">
+                <div class="face-overlay"><h2>Eres Todo</h2><p>Simplemente no hay palabras para expresar cómo me siento contigo, niña hermosa.</p></div>
+            </div>
+            <div class="cube__face cube__face--right">
+                <div class="face-overlay"><h2>Contigo</h2><p>Todo es más hermoso. Me enseñaste que contigo 1+1 sí es 2. ❤️</p></div>
+            </div>
+            <div class="cube__face cube__face--back">
+                <div class="face-overlay"><h2>Cris</h2><p>Eres mi lugar favorito y mi lugar seguro. Adoro cada día que paso contigo♥</p></div>
+            </div>
+            <div class="cube__face cube__face--left">
+                <div class="face-overlay"><h2>Futuro</h2><p>Quiero tener una vida junto a ti. Eres mi mayor anhelo.</p></div>
+            </div>
+            <div class="cube__face cube__face--top">❤️</div>
+            <div class="cube__face cube__face--bottom">❤️</div>
+        </div>
+    </div>
+
+    <div class="controls">
+        <label for="radio-front" class="label-btn">1</label>
+        <label for="radio-right" class="label-btn">2</label>
+        <label for="radio-back" class="label-btn">3</label>
+        <label for="radio-left" class="label-btn">4</label>
+    </div>
+
+    <script>
+        function togglePlay() {
+            var audio = document.getElementById("bgMusic");
+            var btn = document.getElementById("playBtn");
+            if (audio.paused) { audio.play(); btn.innerHTML = "PAUSE"; }
+            else { audio.pause(); btn.innerHTML = "PLAY"; }
+        }
+        function toggleZoom() { document.getElementById("scene").classList.toggle("zoomed"); }
+    </script>
+</body>
+</html>
